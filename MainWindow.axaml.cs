@@ -73,4 +73,15 @@ public partial class MainWindow : Window
         ShowTaxCheck.IsChecked = false;
         ResultText.Text = "—";
     }
+
+    private void ToggleToolbarItem_Click(object? sender, RoutedEventArgs e)
+    {
+        MainToolbar.IsVisible = !MainToolbar.IsVisible;
+        ToggleToolbarItem.IsChecked = MainToolbar.IsVisible;
+    }
+
+    private void MenuItem_Click(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
 }

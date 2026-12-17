@@ -2,34 +2,60 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="salary.MainWindow"
         Title="Расчёт заработной платы"
-        Width="620" Height="480"
+        Width="700" Height="580"
         WindowStartupLocation="CenterScreen">
 
-    <StackPanel Margin="20">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Рассчитать" Click="Calculate_Click"/>
+                <MenuItem Header="Очистить" Click="Clear_Click"/>
+                <Separator/>
+                <MenuItem Header="Выход" Click="MenuItem_Click"/>
+            </MenuItem>
+            <MenuItem Header="Вид">
+                <MenuItem x:Name="ToggleToolbarItem" Header="Показать панель инструментов"
+                          Click="ToggleToolbarItem_Click" IsChecked="True"/>
+            </MenuItem>
+            <MenuItem Header="Настройки">
+                <MenuItem Header="Параметры окна..."/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе..."/>
+            </MenuItem>
+        </Menu>
 
-        <TextBlock Text="Фамилия сотрудника:" Classes="label"/>
-        <TextBox x:Name="LastName" Classes="input"/>
-
-        <TextBlock Text="Отработано часов:" Classes="label"/>
-        <TextBox x:Name="Hours" Classes="input"/>
-
-        <TextBlock Text="Почасовая ставка (руб.):" Classes="label"/>
-        <TextBox x:Name="Rate" Classes="input"/>
-
-        <TextBlock Text="Режим расчёта:" Classes="section"/>
-        <RadioButton x:Name="RbWithoutTax" Content="Начисленная зарплата без вычетов" GroupName="Mode" IsChecked="True"/>
-        <RadioButton x:Name="RbWithTax" Content="Зарплата за вычетом НДФЛ (13%)" GroupName="Mode"/>
-        <RadioButton x:Name="RbWithBonus" Content="Зарплата с премией 15%" GroupName="Mode"/>
-
-        <CheckBox x:Name="ShowTaxCheck" Content="Вывести сумму удержанного налога" Margin="0,8"/>
-
-        <StackPanel Orientation="Horizontal" Margin="0, 12">
-            <Button Content="Рассчитать" Classes="primary" Click="Calculate_Click"/>
-            <Button Content="Очистить" Classes="secondary" Click="Clear_Click"/>
+        <StackPanel x:Name="MainToolbar" DockPanel.Dock="Top" Orientation="Horizontal" Margin="4">
+            <Button Content="Рассчитать" Click="Calculate_Click" Margin="4"/>
+            <Button Content="Очистить" Click="Clear_Click" Margin="4"/>
         </StackPanel>
 
-        <TextBlock Text="Результат:" Classes="section"/>
-        <TextBlock x:Name="ResultText" Classes="result"/>
+        <StackPanel Margin="20">
 
-    </StackPanel>
+            <TextBlock Text="Фамилия сотрудника:" Classes="label"/>
+            <TextBox x:Name="LastName" Classes="input"/>
+
+            <TextBlock Text="Отработано часов:" Classes="label"/>
+            <TextBox x:Name="Hours" Classes="input"/>
+
+            <TextBlock Text="Почасовая ставка (руб.):" Classes="label"/>
+            <TextBox x:Name="Rate" Classes="input"/>
+
+            <TextBlock Text="Режим расчёта:" Classes="section"/>
+            <RadioButton x:Name="RbWithoutTax" Content="Начисленная зарплата без вычетов" GroupName="Mode" IsChecked="True"/>
+            <RadioButton x:Name="RbWithTax" Content="Зарплата за вычетом НДФЛ (13%)" GroupName="Mode"/>
+            <RadioButton x:Name="RbWithBonus" Content="Зарплата с премией 15%" GroupName="Mode"/>
+
+            <CheckBox x:Name="ShowTaxCheck" Content="Вывести сумму удержанного налога" Margin="0,8"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0, 12">
+                <Button Content="Рассчитать" Classes="primary" Click="Calculate_Click"/>
+                <Button Content="Очистить" Classes="secondary" Click="Clear_Click"/>
+            </StackPanel>
+
+            <TextBlock Text="Результат:" Classes="section"/>
+            <TextBlock x:Name="ResultText" Classes="result"/>
+
+        </StackPanel>
+    </DockPanel>
 </Window>
