@@ -4,25 +4,20 @@
         x:Class="salary.MainWindow"
         x:DataType="local:MainWindow"
         Title="Расчёт заработной платы сотрудника"
-        Width="680" Height="550"
+        Width="680" Height="480"
         WindowStartupLocation="CenterScreen">
-    <Window.Styles>
-        <StyleInclude Source="/Styles/MyStyles.axaml" />
-    </Window.Styles>
 
     <DockPanel>
-        <!-- Меню -->
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="Файл">
-                <MenuItem Header="Рассчитать" Click="Calculate_Click"/>
-                <MenuItem Header="Очистить" Click="Clear_Click"/>
-                <Separator/>
-                <MenuItem Header="Выход" Click="Exit_Click"/>
+            <MenuItem Header="Расчёт">
+                <MenuItem Header="Начисленная зарплата без вычетов" Click="CalcWithoutTax_Click"/>
+                <MenuItem Header="Зарплата за вычетом НДФЛ (13%)" Click="CalcWithTax_Click"/>
+                <MenuItem Header="Зарплата с премией 15%" Click="CalcWithBonus_Click"/>
             </MenuItem>
-            <MenuItem Header="Вид">
+            <MenuItem Header="Ввод данных">
                 <MenuItem x:Name="ToggleToolbarItem"
-                          Header="Показать панель инструментов"
-                          Click="ToggleToolbar_Click"
+                          Header="Очистить"
+                          Click="Clear_Click"
                           IsChecked="False"/>
             </MenuItem>
             <MenuItem Header="Настройки">
@@ -30,17 +25,17 @@
             </MenuItem>
         </Menu>
 
-        <!-- Панель инструментов (по умолчанию скрыта) -->
         <StackPanel x:Name="MainToolbar"
                     DockPanel.Dock="Top"
                     Orientation="Horizontal"
                     Margin="4"
                     IsVisible="False">
-            <Button Content="Рассчитать" Click="Calculate_Click" Margin="4"/>
+            <Button Content="Без вычетов" Click="CalcWithoutTax_Click" Margin="4"/>
+            <Button Content="С НДФЛ" Click="CalcWithTax_Click" Margin="4"/>
+            <Button Content="С премией" Click="CalcWithBonus_Click" Margin="4"/>
             <Button Content="Очистить" Click="Clear_Click" Margin="4"/>
         </StackPanel>
 
-        <!-- Основное содержимое -->
         <StackPanel Margin="20">
             <TextBlock Text="Фамилия сотрудника:" Classes="label"/>
             <TextBox x:Name="LastNameBox" Classes="input"/>
@@ -51,29 +46,12 @@
             <TextBlock Text="Почасовая ставка (руб.):" Classes="label"/>
             <TextBox x:Name="RateBox" Classes="input"/>
 
-            <TextBlock Text="Режим расчёта:" Classes="section"/>
-            <RadioButton x:Name="RbWithoutTax"
-                         Content="Начисленная зарплата без вычетов"
-                         GroupName="Mode"
-                         IsChecked="True"/>
-            <RadioButton x:Name="RbWithTax"
-                         Content="Зарплата за вычетом НДФЛ (13%)"
-                         GroupName="Mode"/>
-            <RadioButton x:Name="RbWithBonus"
-                         Content="Зарплата с премией 15%"
-                         GroupName="Mode"/>
-
             <CheckBox x:Name="ShowTaxCheckBox"
                       Content="Вывести сумму удержанного налога"
                       Margin="0,8,0,0"/>
 
-            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                <Button Content="Рассчитать" Classes="primary" Click="Calculate_Click"/>
-                <Button Content="Очистить" Classes="secondary" Click="Clear_Click"/>
-            </StackPanel>
-
             <TextBlock Text="Результат:" Classes="section"/>
-            <TextBlock Text="{Binding ResultText}" Classes="result"/>
+            <TextBox Text="{Binding ResultText}" Classes="result" IsReadOnly="True" IsHitTestVisible="False" Focusable="False"/>
         </StackPanel>
     </DockPanel>
 </Window>

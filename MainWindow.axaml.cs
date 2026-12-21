@@ -10,7 +10,7 @@ namespace salary;
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
-    private string _resultText = "—";
+    private string _resultText = "";
 
     public string ResultText
     {
@@ -33,61 +33,73 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     public MainWindow()
     {
         InitializeComponent();
-        DataContext = this;  
+        DataContext = this;
         LoadSettings();
     }
 
-    private void Calculate_Click(object? sender, RoutedEventArgs e)
+    // --- Проверка ввода, общая для всех режимов ---
+    private bool TryGetInput(out string lastName, out double hours, out double rate)
     {
-        string lastName = LastNameBox.Text?.Trim() ?? "";
+        lastName = LastNameBox.Text?.Trim() ?? "";
+        hours = 0;
+        rate = 0;
+
         if (string.IsNullOrWhiteSpace(lastName))
         {
             ResultText = "Ошибка: введите фамилию.";
-            return;
+            return false;
         }
 
-        if (!double.TryParse(HoursBox.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double hours))
+        if (!double.TryParse(HoursBox.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out hours))
         {
             ResultText = "Ошибка: введите корректное число часов.";
-            return;
+            return false;
         }
         if (hours < 0)
         {
             ResultText = "Ошибка: часы не могут быть отрицательными.";
-            return;
+            return false;
         }
 
-        if (!double.TryParse(RateBox.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double rate))
+        if (!double.TryParse(RateBox.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out rate))
         {
             ResultText = "Ошибка: введите корректную ставку.";
-            return;
+            return false;
         }
         if (rate <= 0)
         {
             ResultText = "Ошибка: ставка должна быть больше нуля.";
-            return;
+            return false;
         }
 
+        return true;
+    }
+
+    private void CalcWithoutTax_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!TryGetInput(out string lastName, out double hours, out double rate)) return;
         double baseSalary = hours * rate;
+        ResultText = $"Сотрудник: {lastName}\nНачисленная зарплата: {baseSalary:F2} руб.";
+    }
 
-        if (RbWithoutTax.IsChecked == true)
-        {
-            ResultText = $"Сотрудник: {lastName}\nНачисленная зарплата: {baseSalary:F2} руб.";
-        }
-        else if (RbWithTax.IsChecked == true)
-        {
-            double net = baseSalary * 0.87;
-            double tax = baseSalary * 0.13;
-            string text = $"Сотрудник: {lastName}\nЗарплата за вычетом НДФЛ: {net:F2} руб.";
-            if (ShowTaxCheckBox.IsChecked == true)
-                text += $"\nСумма налога: {tax:F2} руб.";
-            ResultText = text;
-        }
-        else
-        {
-            double withBonus = baseSalary * 1.15;
-            ResultText = $"Сотрудник: {lastName}\nЗарплата с премией 15%: {withBonus:F2} руб.";
-        }
+    private void CalcWithTax_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!TryGetInput(out string lastName, out double hours, out double rate)) return;
+        double baseSalary = hours * rate;
+        double net = baseSalary * 0.87;
+        double tax = baseSalary * 0.13;
+        string text = $"Сотрудник: {lastName}\nЗарплата за вычетом НДФЛ: {net:F2} руб.";
+        if (ShowTaxCheckBox.IsChecked == true)
+            text += $"\nСумма налога: {tax:F2} руб.";
+        ResultText = text;
+    }
+
+    private void CalcWithBonus_Click(object? sender, RoutedEventArgs e)
+    {
+        if (!TryGetInput(out string lastName, out double hours, out double rate)) return;
+        double baseSalary = hours * rate;
+        double withBonus = baseSalary * 1.15;
+        ResultText = $"Сотрудник: {lastName}\nЗарплата с премией 15%: {withBonus:F2} руб.";
     }
 
     private void Clear_Click(object? sender, RoutedEventArgs e)
@@ -95,15 +107,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         LastNameBox.Text = "";
         HoursBox.Text = "";
         RateBox.Text = "";
-        RbWithoutTax.IsChecked = true;
         ShowTaxCheckBox.IsChecked = false;
-        ResultText = "—";
+        ResultText = "";
     }
 
-    private void Exit_Click(object? sender, RoutedEventArgs e)
-    {
-        Close();
-    }
+    private void Exit_Click(object? sender, RoutedEventArgs e) => Close();
 
     private void ToggleToolbar_Click(object? sender, RoutedEventArgs e)
     {
@@ -125,6 +133,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             SaveSettings();
         }
     }
+
     private void LoadSettings()
     {
         if (!File.Exists("settings.txt")) return;
@@ -138,8 +147,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 if (lines[1] == "Серый") this.Background = Brushes.LightGray;
                 else if (lines[1] == "Голубой") this.Background = Brushes.LightBlue;
                 else if (lines[1] == "Оранжевый") this.Background = Brushes.DarkOrange;
-
-                
             }
         }
         catch { }
@@ -149,10 +156,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         try
         {
-            string color = "Оранжевый";
+            string color = "Жёлтый";
             if (this.Background == Brushes.LightGray) color = "Серый";
             else if (this.Background == Brushes.LightBlue) color = "Голубой";
-
             File.WriteAllLines("settings.txt", new[] { ((int)this.Width).ToString(), color });
         }
         catch { }
