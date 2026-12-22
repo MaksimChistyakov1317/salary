@@ -21,15 +21,12 @@
                           IsChecked="False"/>
             </MenuItem>
             <MenuItem Header="Настройки">
-                <MenuItem Header="Параметры окна..." Click="Settings_Click"/>
+                <MenuItem Header="Параметры окна" Click="Settings_Click"/>
             </MenuItem>
         </Menu>
 
         <StackPanel x:Name="MainToolbar"
-                    DockPanel.Dock="Top"
-                    Orientation="Horizontal"
-                    Margin="4"
-                    IsVisible="False">
+                    DockPanel.Dock="Top" Orientation="Horizontal" Margin="4" IsVisible ="False">
             <Button Content="Без вычетов" Click="CalcWithoutTax_Click" Margin="4"/>
             <Button Content="С НДФЛ" Click="CalcWithTax_Click" Margin="4"/>
             <Button Content="С премией" Click="CalcWithBonus_Click" Margin="4"/>
